@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Art of Letting Go</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <style>
+        /* =========================================
+           CSS: STYLING & ATMOSPHERE
+           ========================================= */
+        :root {
+            --void-black: #03060a;
+            --deep-forest-moss: #0d1a12;
+            --heavy-umber: #1a1414;
+            --soil-depths: #0f0b0b;
+            --ashen-silver: #a0a8a3;
+            --cyan-insight: #00f0ff;
+            --phosphorescent-gold: #ffdf00;
+        }
+
+        body, html {
+            margin: 0; padding: 0;
+            font-family: 'Cormorant Garamond', serif;
+            background-color: var(--void-black);
+            color: var(--ashen-silver);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+            font-weight: 300;
+        }
+
+        /* --- Layer 1: Fixed Cinematic Overlays (Mist & Light) --- */
+        .fixed-canopy {
+            position: fixed; top: 0; left: 0;
+            width: 100vw; height: 100vh;
+            z-index: 0; pointer-events: none; overflow: hidden;
+        }
+
+        .mist-layer {
+            position: absolute; width: 200%; height: 200%;
+            top: -50%; left: -50%;
+            background: radial-gradient(circle at 30% 30%, rgba(13, 26, 18, 0.4) 0%, transparent 60%),
+                        radial-gradient(circle at 70% 70%, rgba(26, 20, 20, 0.3) 0%, transparent 60%);
+            filter: blur(40px);
+            animation: mist-drift 20s infinite linear; opacity: 0.6;
+        }
+
+        .dappled-light {
+            position: absolute; width: 100%; height: 100%;
+            background-image: radial-gradient(rgba(255,255,255,0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            mask-image: radial-gradient(circle at center, black, transparent 70%);
+            -webkit-mask-image: radial-gradient(circle at center, black, transparent 70%);
+            opacity: 0.3;
+        }
+
+        @keyframes mist-drift {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            100% { transform: translate(5%, 5%) rotate(5deg); }
+        }
+
+        /* --- Layer 2: Main Scroll Container --- */
+        #the-loam {
+            position: relative; z-index: 1; width: 100%;
+            background: linear-gradient(180deg, transparent 0%, var(--deep-forest-moss) 40%, var(--heavy-umber) 70%, var(--soil-depths) 100%);
+        }
+
+        .scroll-layer {
+            min-height: 100vh;
+            display: flex; justify-content: center; align-items: center;
+            position: relative; box-sizing: border-box;
+        }
+
+        .content-wrapper {
+            width: 90%; max-width: 1200px;
+            text-align: center; display: flex; flex-direction: column; align-items: center;
+            position: relative; z-index: 5;
+        }
+
+        /* --- Section 1: Ethereal Hero --- */
+        .ethereal-hero { overflow: hidden; }
+
+        .glow-layer {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none;
+        }
+
+        .deep-space {
+            background: radial-gradient(circle at 50% 100%, #0a192f 0%, transparent 80%); opacity: 0.8;
+        }
+
+        .nebula-mist {
+            background: radial-gradient(ellipse at 20% 30%, rgba(0, 240, 255, 0.15) 0%, transparent 60%);
+            filter: blur(40px); animation: pulse-mist 8s infinite alternate ease-in-out;
+        }
+
+        .cyan-flare {
+            background: radial-gradient(circle at 80% 70%, rgba(255, 223, 0, 0.08) 0%, transparent 50%);
+            filter: blur(30px); animation: pulse-mist 12s infinite alternate-reverse ease-in-out;
+        }
+
+        @keyframes pulse-mist {
+            0% { transform: scale(1); opacity: 0.5; }
+            100% { transform: scale(1.2); opacity: 1; }
+        }
+
+        #hero-particles {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none;
+        }
+
+        /* --- Typography --- */
+        .premium-title {
+            font-size: 7rem; font-weight: 300; margin: 0; line-height: 0.9;
+            text-transform: uppercase; display: flex; flex-direction: column; align-items: center;
+        }
+
+        .premium-title .thin {
+            font-size: 2.5rem; letter-spacing: 20px; color: var(--ashen-silver);
+            margin-right: -20px; margin-bottom: -10px; text-shadow: none;
+        }
+
+        .radiant-text .glow-core {
+            display: block; color: #ffffff; letter-spacing: 12px;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.8), 0 0 30px rgba(0, 240, 255, 0.6), 0 0 60px rgba(0, 240, 255, 0.4);
+            animation: text-breathe 4s infinite alternate;
+        }
+
+        .ethereal-subtext {
+            color: #b0c4de; letter-spacing: 4px; text-transform: uppercase; font-size: 1.2rem;
+            text-shadow: 0 0 15px rgba(176, 196, 222, 0.5); margin-top: 40px;
+        }
+
+        @keyframes text-breathe {
+            0% { text-shadow: 0 0 10px rgba(255,255,255,0.8), 0 0 20px rgba(0, 240, 255, 0.4); }
+            100% { text-shadow: 0 0 15px #fff, 0 0 40px rgba(0, 240, 255, 0.8), 0 0 80px rgba(0, 240, 255, 0.5); }
+        }
+
+        .premium-quote {
+            font-size: 3rem; font-style: italic; font-weight: 300; color: #e0e8e3;
+            max-width: 800px; line-height: 1.3; position: relative;
+        }
+
+        .premium-quote::before {
+            content: '“'; position: absolute; top: -50px; left: -50px;
+            font-size: 10rem; color: #1a2e24; font-family: serif; opacity: 0.4;
+        }
+
+        /* --- Resolution & Input (Glassmorphism) --- */
+        .interactive-bid-area {
+            position: relative; width: 100%; display: flex; justify-content: center;
+        }
+
+        #spore-canvas {
+            position: absolute; bottom: 0; left: 0; width: 100%; height: 500px;
+            pointer-events: none; z-index: 1;
+        }
+
+        .premium-glass-card {
+            position: relative; z-index: 5;
+            background: rgba(10, 8, 8, 0.4); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(160, 168, 163, 0.1); border-radius: 4px;
+            padding: 60px 50px; width: 90%; max-width: 650px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.7), inset 0 0 30px rgba(0,0,0,0.3);
+            display: flex; flex-direction: column; align-items: center;
+            transition: opacity 2s ease-in-out, transform 0.6s ease;
+        }
+
+        .premium-glass-card label {
+            font-size: 1.1rem; text-transform: uppercase; letter-spacing: 3px;
+            color: var(--ashen-silver); opacity: 0.6; margin-bottom: 20px;
+        }
+
+        #heavy-thought {
+            width: 100%; background: transparent; border: none;
+            border-bottom: 1px solid rgba(160, 168, 163, 0.2);
+            color: #fff; font-size: 2.2rem; font-family: 'Cormorant Garamond', serif; font-weight: 300;
+            padding: 20px 0; text-align: center; outline: none; transition: all 0.4s ease;
+        }
+
+        #heavy-thought::placeholder {
+            color: rgba(160, 168, 163, 0.3); font-style: italic; font-size: 1.8rem;
+        }
+
+        #heavy-thought:focus {
+            border-bottom: 1px solid var(--phosphorescent-gold);
+            text-shadow: 0 0 15px rgba(255, 223, 0, 0.4);
+        }
+
+        .card-instruction {
+            margin-top: 20px; color: rgba(160, 168, 163, 0.4); font-size: 1.3rem; font-style: italic;
+        }
+
+        #bury-btn {
+            margin-top: 50px; background: transparent;
+            border: 1px solid rgba(255, 223, 0, 0.4); color: var(--phosphorescent-gold);
+            padding: 18px 60px; font-size: 1.2rem; font-weight: 400; letter-spacing: 4px; text-transform: uppercase;
+            cursor: pointer; font-family: inherit; border-radius: 2px; transition: all 0.4s ease;
+        }
+
+        #bury-btn:hover {
+            background: var(--phosphorescent-gold); color: var(--soil-depths);
+            box-shadow: 0 0 40px rgba(255, 223, 0, 0.6); transform: scale(1.02);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="fixed-canopy">
+        <div class="mist-layer"></div>
+        <div class="dappled-light"></div>
+    </div>
+
+    <main id="the-loam">
+        
+        <section class="scroll-layer ethereal-hero">
+            <div class="glow-layer deep-space"></div>
+            <div class="glow-layer nebula-mist"></div>
+            <div class="glow-layer cyan-flare"></div>
+            
+            <canvas id="hero-particles"></canvas>
+
+            <div class="content-wrapper">
+                <h1 class="premium-title radiant-text">
+                    <span class="thin">The Art</span> 
+                    <span class="glow-core">Of Letting Go</span>
+                </h1>
+                <p class="ethereal-subtext">Release the weight into the glowing ether.</p>
+            </div>
+        </section>
+
+        <section class="scroll-layer mycelial-trigger">
+            <div class="content-wrapper">
+                <blockquote class="premium-quote">
+                    "Time and empathy reach out, metabolizing the rot into neutral energy."
+                </blockquote>
+            </div>
+        </section>
+
+        <section class="scroll-layer synthesis-layer">
+            <div class="content-wrapper">
+                <div class="interactive-bid-area">
+                    <canvas id="spore-canvas"></canvas>
+                    
+                    <div class="premium-glass-card" id="deposit-box">
+                        <label for="heavy-thought">Deposit one heavy thought...</label>
+                        <input type="text" id="heavy-thought" placeholder="Accusation, doubt, or resentment" autocomplete="off">
+                        <p class="card-instruction">Let the earth do the rest This is private to you I swear this, you can write and bury whatever you want.</p>
+                        <button id="bury-btn">Bury</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            /* --- 1. Hero Particle System (Ethereal Dust) --- */
+            const heroCanvas = document.getElementById('hero-particles');
+            const hCtx = heroCanvas.getContext('2d');
+            
+            function resizeHeroCanvas() {
+                heroCanvas.width = window.innerWidth;
+                heroCanvas.height = window.innerHeight;
+            }
+            resizeHeroCanvas();
+            window.addEventListener('resize', resizeHeroCanvas);
+
+            let heroParticles = [];
+            class HeroParticle {
+                constructor() {
+                    this.x = Math.random() * heroCanvas.width;
+                    this.y = Math.random() * heroCanvas.height;
+                    this.size = Math.random() * 2 + 0.5;
+                    this.speedX = Math.random() * 0.5 - 0.25;
+                    this.speedY = Math.random() * -0.5 - 0.1;
+                    this.opacity = Math.random() * 0.8 + 0.2;
+                    this.color = Math.random() > 0.5 ? 'rgba(0, 240, 255,' : 'rgba(255, 223, 0,';
+                }
+                update() {
+                    this.x += this.speedX;
+                    this.y += this.speedY;
+                    if (this.y < 0) {
+                        this.y = heroCanvas.height;
+                        this.x = Math.random() * heroCanvas.width;
+                    }
+                }
+                draw() {
+                    hCtx.beginPath();
+                    hCtx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                    hCtx.fillStyle = `${this.color} ${this.opacity})`;
+                    hCtx.shadowBlur = 15;
+                    hCtx.shadowColor = this.color.replace(',', ')').replace('rgba', 'rgb');
+                    hCtx.fill();
+                }
+            }
+
+            for (let i = 0; i < 80; i++) {
+                heroParticles.push(new HeroParticle());
+            }
+
+            function animateHeroParticles() {
+                hCtx.clearRect(0, 0, heroCanvas.width, heroCanvas.height);
+                heroParticles.forEach(p => { p.update(); p.draw(); });
+                requestAnimationFrame(animateHeroParticles);
+            }
+            animateHeroParticles();
+
+            /* --- 2. The Interaction (Burying the Thought) --- */
+            const buryBtn = document.getElementById('bury-btn');
+            const inputContainer = document.getElementById('deposit-box');
+            const inputField = document.getElementById('heavy-thought');
+            const sporeCanvas = document.getElementById('spore-canvas');
+            const sCtx = sporeCanvas.getContext('2d');
+
+            function resizeSporeCanvas() {
+                sporeCanvas.width = sporeCanvas.parentElement.clientWidth;
+                sporeCanvas.height = 500;
+            }
+            resizeSporeCanvas();
+            window.addEventListener('resize', resizeSporeCanvas);
+
+            let actionSpores = [];
+
+            class ActionSpore {
+                constructor(x, y) {
+                    this.x = x;
+                    this.y = y;
+                    this.size = Math.random() * 3 + 1;
+                    this.speedX = Math.random() * 4 - 2;
+                    this.speedY = Math.random() * -4 - 2;
+                    this.life = 255;
+                    this.color = `rgba(255, 223, 0,`; 
+                }
+                update() {
+                    this.x += this.speedX;
+                    this.y += this.speedY;
+                    this.speedY += 0.08; // Gravity pulls them into the soil
+                    this.life -= 2;
+                    if (this.size > 0.1) this.size -= 0.02;
+                }
+                draw() {
+                    sCtx.fillStyle = `${this.color} ${this.life / 255})`;
+                    sCtx.beginPath();
+                    sCtx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                    sCtx.fill();
+                    sCtx.shadowBlur = 10;
+                    sCtx.shadowColor = '#ffdf00';
+                }
+            }
+
+            function animateActionSpores() {
+                sCtx.clearRect(0, 0, sporeCanvas.width, sporeCanvas.height);
+                for (let i = 0; i < actionSpores.length; i++) {
+                    actionSpores[i].update();
+                    actionSpores[i].draw();
+                    if (actionSpores[i].life <= 0) {
+                        actionSpores.splice(i, 1);
+                        i--;
+                    }
+                }
+                requestAnimationFrame(animateActionSpores);
+            }
+            animateActionSpores();
+
+            buryBtn.addEventListener('click', () => {
+                if (inputField.value.trim() === '') return;
+
+                // 1. Fade out the glass card
+                inputContainer.style.opacity = '0';
+                inputContainer.style.pointerEvents = 'none'; // Prevent clicking while hidden
+
+                // 2. Explode the spores from the center
+                const centerX = sporeCanvas.width / 2;
+                const centerY = sporeCanvas.height / 2;
+
+                for (let i = 0; i < 150; i++) {
+                    actionSpores.push(new ActionSpore(centerX, centerY));
+                }
+
+                // 3. Optional: Bring the box back empty after 5 seconds
+                setTimeout(() => {
+                    inputField.value = '';
+                    inputContainer.style.opacity = '1';
+                    inputContainer.style.pointerEvents = 'all';
+                }, 5000);
+            });
+        });
+    </script>
+</body>
+</html>
